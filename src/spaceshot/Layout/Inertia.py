@@ -10,9 +10,12 @@ from fullflow import (
 class Inertia(Component):
     """Mass, center of gravity and inertia of several masses together, at this moment.
 
-    The masses are a list of anything with a mass, center_of_gravity and inertia, such as a Layout,
-    or a liquid or a grain of your own. Any of them can change and move during a run. The center of
-    gravity of each one is in the body frame, and its inertia is about that, in body axes.
+    masses      list of (mass, position), or (mass, position, inertia per mass) for something that is
+                spread out. A Layout can be in it too, and so can any component of your own with a
+                mass, center_of_gravity and inertia.
+
+    Any of them can change and move during a run. Each position is that of a center of gravity in the
+    body frame, and each inertia is about it, in body axes.
 
     center_of_gravity           of all of them, in the body frame
     inertia                     about that center of gravity
@@ -24,15 +27,15 @@ class Inertia(Component):
     inertia_about_reference
     internal_angular_momentum   of whatever moves inside
 
-    The last one is worked out from how the center of gravity of each mass moves. A mass that also
-    swirls or turns by itself has to give all of its own, about the body origin, as a State called
+    The last one is worked out from how each position changes. Something that swirls is a few points
+    that go around, or a component that gives all of its own, about the body origin, as a State called
     internal_angular_momentum."""
 
     def __init__(
         self,
         name: str,
         network: Network,
-        masses: list[Component],
+        masses: list,
         reference_point: StateArray[3] = (0.0, 0.0, 0.0),
         mass: State = None,
         center_of_gravity: StateArray[3] = None,
@@ -41,6 +44,11 @@ class Inertia(Component):
         inertia_about_reference: StateArray[3, 3] = None,
         internal_angular_momentum: StateArray[3] = None,
     ):
+        masses = [
+            item if isinstance(item, Component) else Mass(f"{name} Mass {i + 1}", network, *item)
+            for i, item in enumerate(masses)
+        ]
+
         self.setup()
 
     def evaluate_states(self):
@@ -73,6 +81,24 @@ class Inertia(Component):
         self.first_moment.value = h
         self.inertia_about_reference.value = I
         self.internal_angular_momentum.value = K
+
+
+# ---- One Line of the List ---- #
+class Mass(Component):
+
+    def __init__(
+        self,
+        name: str,
+        network: Network,
+        mass: State,
+        center_of_gravity: StateArray[3],
+        inertia_per_mass: StateArray[3, 3] = np.zeros((3, 3)),
+        inertia: StateArray[3, 3] = None,
+    ):
+        self.setup()
+
+    def evaluate_states(self):
+        self.inertia.value = self.mass.value * self.inertia_per_mass.value
 
 
 # ---- Inertia of a Mass Away From the Point It Is Measured About ---- #

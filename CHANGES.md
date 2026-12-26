@@ -69,31 +69,33 @@ Fly with half and with twice as many. When the answer no longer changes, there a
 
 ## What Is Inside the Vehicle
 
-Describe a liquid, a gas, a grain or slosh with a `Commodity`. It only has to know how much there is and where it is:
+Liquids, gases, grains and slosh go in the same list as the layout. Each one is how much there is and where it is, and both can change during a run:
 
 ```python
-FUEL = Commodity("Fuel", VEHICLE, mass=FUEL_MASS, center_of_gravity=FUEL_CENTER_OF_GRAVITY, inertia_per_mass=FUEL_INERTIA_PER_MASS)
-SLOSH = Commodity("Fuel Slosh", VEHICLE, mass=SLOSH_MASS, center_of_gravity=REST_POSITION + SWING)
+INERTIA = Inertia(
+    "Inertia",
+    VEHICLE,
+    masses=[
+        LAYOUT,
+        (FUEL_MASS, FUEL_CENTER_OF_GRAVITY, FUEL_INERTIA_PER_MASS),
+        (SLOSH_MASS, REST_POSITION + SWING),
+    ],
+    reference_point=DRY_CENTER_OF_GRAVITY,
+)
 ```
 
-What makes it move is in the vehicle, as an expression or a component of your own. Without `inertia_per_mass`, it is a single point.
+Without the third one, it is a single point. How it moves is worked out from its position, and so is what that does to the vehicle. What makes it move is in the vehicle, as an expression or a component of your own.
 
-`Inertia` takes anything that has these States, and they can all change during a run:
+The list also takes any component that has these States:
 
 | State | |
 |---|---|
 | `mass` | |
 | `center_of_gravity` | In the body frame |
 | `inertia` | About its center of gravity, in body axes |
-| `internal_angular_momentum` | Only for something that swirls or turns by itself |
+| `internal_angular_momentum` | Only for something that swirls or turns by itself, if it is not made of points |
 
-`Inertia` adds them up with the layout, and works out how what moves inside pushes on the vehicle:
-
-```python
-INERTIA = Inertia("Inertia", VEHICLE, masses=[LAYOUT, FUEL, OXIDIZER], reference_point=DRY_CENTER_OF_GRAVITY)
-```
-
-They have to change smoothly. Adding up the elements of a container once, and looking up how far the liquid reaches during the run, is much faster than going through all of them every time.
+The masses and positions have to change smoothly. Adding up the elements of a container once, and looking up how far the liquid reaches during the run, is much faster than going through all of them every time.
 
 
 ## Dynamics
