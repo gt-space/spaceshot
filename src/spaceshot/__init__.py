@@ -8,6 +8,7 @@ from spaceshot.Aerodynamics import AxialForce, Freestream, MachTable, NormalForc
 from spaceshot.Dynamics import Body, Coriolis
 from spaceshot.Environment import Earth, Gravity, Location
 from spaceshot.Layout import Inertia, Layout, LayoutGenerator
+from spaceshot.ProgressBar import ProgressBar
 
 
 __all__ = [
@@ -23,5 +24,6 @@ __all__ = [
     "Location",
     "MachTable",
     "NormalForce",
+    "ProgressBar",
     "StationAirflow",
 ]
