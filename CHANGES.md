@@ -104,7 +104,7 @@ A `Body` is something that flies: a whole vehicle, or one stage of it. It takes 
 
 Everything is about the `reference_point` of the `Inertia`. Use the dry center of gravity, and not the nose tip.
 
-Fly with `accuracy=`, such as `solve(dt=0.1, t_final=200.0, accuracy=1e-5)`. Without it, the error only halves when `dt` does.
+Fly with `adaptive=`, such as `solve(dt=0.1, t_final=200.0, adaptive=1e-5)`. Without it, the error only halves when `dt` does.
 
 
 ---
@@ -186,8 +186,8 @@ Finish both checks before starting the next stage. If a result then goes wrong, 
 
 ## Before the First Release
 
-- [ ] Release FullFlow 6.0.0 to PyPI. spaceshot needs it, so `pip install spaceshot` cannot work before that.
+- [x] Release FullFlow 6.0.0 to PyPI.
 - [ ] Add spaceshot as a trusted publisher on PyPI: owner `gt-space`, repository `spaceshot`, workflow `release.yml`.
 - [ ] Read a STEP file and a bill of materials that came out of a real CAD program.
-- [ ] Merge `package` into `main`.
+- [x] Merge `package` into `main`.
 - [ ] Publish a release on GitHub. `release.yml` then sends it to PyPI.

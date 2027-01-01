@@ -127,7 +127,7 @@ Each body needs its own gravity, air and other forces, because each one is somew
 
 ## Solving
 
-Solve with `accuracy=`, such as `solve(dt=0.1, t_final=200.0, accuracy=1e-5)`. With a fixed step, the error only halves when the step does.
+Solve with `adaptive=`, such as `solve(dt=0.1, t_final=200.0, adaptive=1e-5)`. With a fixed step, the error only halves when the step does.
 
 
 ## What It Assumes
