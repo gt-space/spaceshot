@@ -133,7 +133,7 @@ Not in spaceshot:
 - **Environment**, such as gravity, Coriolis, atmosphere, wind and terrain, because it belongs to one place. It comes in as forces.
 - **What is inside the vehicle**, such as liquids, grains, slosh and head pressure, because there are too many ways. It comes in as a mass, center of gravity and inertia.
 - **Materials**, because spaceshot only needs what comes from them, such as the mass of a part.
-- **Monte Carlo**, because FullFlow can already reset, run and save many cases.
+- **Monte Carlo**, because FullFlow has its own.
 
 
 ## Elytra Groups

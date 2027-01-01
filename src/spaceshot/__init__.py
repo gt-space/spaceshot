@@ -8,7 +8,6 @@ from spaceshot.Aerodynamics import AxialForce, Freestream, MachTable, NormalForc
 from spaceshot.Dynamics import Body, Coriolis
 from spaceshot.Environment import Earth, Gravity, Location
 from spaceshot.Layout import Inertia, Layout, LayoutGenerator
-from spaceshot.MonteCarlo import MonteCarlo
 
 
 __all__ = [
@@ -23,7 +22,6 @@ __all__ = [
     "LayoutGenerator",
     "Location",
     "MachTable",
-    "MonteCarlo",
     "NormalForce",
     "StationAirflow",
 ]
