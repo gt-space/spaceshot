@@ -11,6 +11,12 @@ from .Kinematics import Kinematics
 from .Kinetics import momentum, momentum_rate, velocity
 
 
+# Momentum is integrated in these units [kg*m/s and kg*m^2/s]. They are large so that it stays below one:
+# the solver measures a smaller number against one, and a larger one against itself, which misleads it where
+# the momentum goes through zero.
+UNITS = np.array([1e6, 1e6, 1e6, 1e4, 1e4, 1e4])
+
+
 class Body(Component):
     """Something that flies, such as a whole vehicle or one stage of it.
 
@@ -81,7 +87,7 @@ class Body(Component):
         """Move with its own momentum."""
 
         # Only the change is integrated, so that it carries on from wherever it was let go
-        change = self.change.value - self.change.previous
+        change = UNITS * (self.change.value - self.change.previous)
 
         self.linear_momentum.value = self.linear_momentum.previous + change[0:3]
         self.angular_momentum.value = self.angular_momentum.previous + change[3:6]
@@ -160,7 +166,7 @@ class Body(Component):
                 F, M, self.linear_momentum.value, self.angular_momentum.value, v, omega, ports
             )
 
-        return [(self.change[i], rate[i]) for i in range(6)]
+        return [(self.change[i], rate[i] / UNITS[i]) for i in range(6)]
 
 
 # ---- Something That Is Given as States or as Plain Numbers ---- #

@@ -1,16 +1,12 @@
 from .Freestream import Freestream
-from .StationAirflow import StationAirflow
+from .StaticMargin import StaticMargin
 from .StationForce import StationForce
-from .StationTable import StationTable
-from .SurfaceAirflow import SurfaceAirflow
 from .SurfaceForce import SurfaceForce
 
 
 __all__ = [
     "Freestream",
-    "StationAirflow",
+    "StaticMargin",
     "StationForce",
-    "StationTable",
-    "SurfaceAirflow",
     "SurfaceForce",
 ]
