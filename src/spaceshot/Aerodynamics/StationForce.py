@@ -1,4 +1,3 @@
-import h5py
 import numpy as np
 from fullflow import (
     Component,
@@ -13,9 +12,9 @@ from .Interpolation import cell
 class StationForce(Component):
     """Force of the air at each station of a body, and the moment of them all, in body axes.
 
-    The map is an HDF5 file. Its group has the axes mach, angle_of_attack and station, in that order,
-    and the outputs normal and axial. Stations are behind the origin, along the body axis. Angles are
-    in radians, and one past the end of the table uses the last one.
+    The coefficients are tables of Mach number, angle of attack and station, in that order. Stations are
+    how far behind the origin they are, along the body axis. Angles are in radians, and one past the end
+    of the table uses the last one.
 
     A turning body meets the air at a little different angle at each station. That is added with the
     slope of the normal coefficient at the angle of the whole body.
@@ -29,8 +28,11 @@ class StationForce(Component):
         self,
         name: str,
         network: Network,
-        map_file: str,
-        group: str,
+        mach_table: State,
+        angle_table: State,
+        station_table: State,
+        normal_table: State,
+        axial_table: State,
         mach_number: State,
         angle_of_attack: State,
         airspeed: State,
@@ -46,40 +48,35 @@ class StationForce(Component):
     ):
         self.setup()
 
-        with h5py.File(map_file, "r") as file:
-            self._machs = file[f"{group}/axes/mach"][()]
-            self._angles = file[f"{group}/axes/angle_of_attack"][()]
-            self._stations = file[f"{group}/axes/station"][()]
-            # One row for each Mach number and angle
-            self._normal = file[f"{group}/outputs/normal"][()].reshape(-1, len(self._stations))
-            self._axial = file[f"{group}/outputs/axial"][()].reshape(-1, len(self._stations))
-
-        self._at_base = np.zeros(len(self._stations))
-        self._at_base[-1] = 1.0
-
     def evaluate_states(self):
 
         mach = self.mach_number.value
-        machs = self._machs
-        angles = self._angles
+        machs = self.mach_table.value
+        angles = self.angle_table.value
+        stations = self.station_table.value
 
         if not machs[0] <= mach <= machs[-1]:
             raise ValueError(f"{self.name}: Mach {mach:.3f} is outside the map ({machs[0]:g} to {machs[-1]:g})")
 
         # ---- Coefficients ---- #
+        # One row of stations for each Mach number and angle
+        normal_rows = self.normal_table.value.reshape(-1, len(stations))
+        axial_rows = self.axial_table.value.reshape(-1, len(stations))
+
         i, u = cell(machs, mach)
-        j, v = cell(angles, min(self.angle_of_attack.value, angles[-1]))
+        j, v = cell(angles, self.angle_of_attack.value)
         below = (i - 1) * len(angles) + j
         above = i * len(angles) + j
 
-        low = (1.0 - u) * self._normal[below - 1] + u * self._normal[above - 1]
-        high = (1.0 - u) * self._normal[below] + u * self._normal[above]
+        low = (1.0 - u) * normal_rows[below - 1] + u * normal_rows[above - 1]
+        high = (1.0 - u) * normal_rows[below] + u * normal_rows[above]
         normal = (1.0 - v) * low + v * high
         slope = (high - low) / (angles[j] - angles[j - 1])
 
-        low = (1.0 - u) * self._axial[below - 1] + u * self._axial[above - 1]
-        high = (1.0 - u) * self._axial[below] + u * self._axial[above]
-        axial = (1.0 - v) * low + v * high - self.base_credit.value * self._at_base
+        low = (1.0 - u) * axial_rows[below - 1] + u * axial_rows[above - 1]
+        high = (1.0 - u) * axial_rows[below] + u * axial_rows[above]
+        axial = (1.0 - v) * low + v * high
+        axial[-1] -= self.base_credit.value
 
         # ---- Which Way the Body Moves Across the Air ---- #
         axis = self.body_axis.value
@@ -90,7 +87,7 @@ class StationForce(Component):
 
         # Turning moves each station across the air too, as an angle for each meter ahead of the reference point
         reference = self.reference_point.value
-        ahead = -self._stations - reference @ axis
+        ahead = -stations - reference @ axis
         turning = np.cross(self.angular_velocity.value, axis) / max(self.airspeed.value, 1e-6)
 
         # ---- Force and Moment ---- #
