@@ -35,7 +35,10 @@ class Kinematics(Component):
             change = self.change.value - self.change.previous
 
             body.position.value = body.position.previous + change[0:3]
-            body.quaternion.value = body.quaternion.previous + change[3:7]
+
+            # Kept at a length of one, which the steps of a rolling vehicle would otherwise shrink
+            quaternion = body.quaternion.previous + change[3:7]
+            body.quaternion.value = quaternion / np.sqrt(quaternion @ quaternion)
 
         elif isinstance(carrier, Component):
 

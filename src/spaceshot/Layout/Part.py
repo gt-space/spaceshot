@@ -21,7 +21,8 @@ class Part(Component):
         displacement    how far it has slid along the body x, y and z axes
 
     The center of gravity and inertia are where it is now, in body axes, with the
-    inertia about its own center of gravity.
+    inertia about its own center of gravity. The orientation is the matrix that turns a
+    direction as drawn into where it points now.
 
     A part that turns about more than one axis turns about one line in space, whose direction and
     size are the three rotations together."""
@@ -40,6 +41,7 @@ class Part(Component):
         displacement: StateArray[3] = (0.0, 0.0, 0.0),
         center_of_gravity: StateArray[3] = None,
         inertia: StateArray[3, 3] = None,
+        orientation: State = None,
         first_moment_rate: State = None,
         internal_angular_momentum: State = None,
     ):
@@ -68,5 +70,6 @@ class Part(Component):
         turn = rotation_to_matrix(self.rotation.value)
         pivot = self.pivot.value
 
+        self.orientation.value = turn
         self.center_of_gravity.value = pivot + self.displacement.value + turn @ (self.center.value - pivot)
         self.inertia.value = self.mass.value * turn @ self.inertia_per_mass.value @ turn.T
