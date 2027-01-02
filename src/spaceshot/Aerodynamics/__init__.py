@@ -1,12 +1,12 @@
 from .Freestream import Freestream
-from .StaticMargin import StaticMargin
 from .StationForce import StationForce
+from .SurfaceAngles import SurfaceAngles
 from .SurfaceForce import SurfaceForce
 
 
 __all__ = [
     "Freestream",
-    "StaticMargin",
     "StationForce",
+    "SurfaceAngles",
     "SurfaceForce",
 ]

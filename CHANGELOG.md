@@ -10,8 +10,7 @@
 - Added `Earth`, `Gravity`, `Coriolis` and `Location`, for a flight over a turning Earth with its bulge.
 - Added `Freestream`, for the Mach number and the angles of the air.
 - Added `StationForce`, for the force of the air at each station of a body.
-- Added `SurfaceForce`, for the force of the air on one fin or canard, which follows the part of the layout that it is.
-- Added `StaticMargin`, for the center of pressure and the static margin of a body with fins.
+- Added `SurfaceAngles` and `SurfaceForce`, for the force of the air on any surface that can be turned or moved.
 - Added `TotalImpulse`.
 - Added `ProgressBar`, which shows how far a Monte Carlo is.
 - FullFlow 6.0.0 or newer is needed.

@@ -6,8 +6,6 @@ from fullflow import (
     StateArray,
 )
 
-from .Interpolation import cell
-
 
 class StationForce(Component):
     """Force of the air at each station of a body, and the moment of them all, in body axes.
@@ -98,3 +96,14 @@ class StationForce(Component):
 
         self.force.value = force
         self.moment.value = np.cross(axis, ahead @ force) - np.cross(off_axis, force.sum(axis=0))
+
+
+def cell(points, value):
+    """The place of a value among points that go up: the point after it, and how far it is there from the one before.
+
+    A value past either end is taken as the end."""
+
+    value = min(max(value, points[0]), points[-1])
+    i = min(np.searchsorted(points, value, side="right"), len(points) - 1)
+
+    return i, (value - points[i - 1]) / (points[i] - points[i - 1])
