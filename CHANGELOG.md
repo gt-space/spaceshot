@@ -8,7 +8,7 @@
 - `Inertia` takes a liquid, a gas, a grain or slosh as a mass and a position.
 - Added `Body`, which flies a vehicle or one stage of it with six degrees of freedom.
 - Added `Earth`, `Gravity`, `Coriolis` and `Location`, for a flight over a turning Earth with its bulge.
-- Added `Freestream`, `StationAirflow` and `StationForce`, for the force of the air at each station of a body.
+- Added `Freestream`, `StationAirflow`, `StationTable` and `StationForce`, for the force of the air at each station of a body.
 - Added `SurfaceAirflow` and `SurfaceForce`, for the force of the air on each fin or canard.
 - Added `ProgressBar`, which shows how far a Monte Carlo is.
 - FullFlow 6.0.0 or newer is needed.
