@@ -10,7 +10,7 @@
 - Added `Earth`, `Gravity`, `Coriolis` and `Location`, for a flight over a turning Earth with its bulge.
 - Added `Freestream`, for the Mach number and the angles of the air.
 - Added `StationForce`, for the force of the air at each station of a body.
-- Added `SurfaceAngles` and `SurfaceForce`, for the force of the air on any surface that can be turned or moved.
+- Added `SurfaceAngles`, `SurfaceCoefficients` and `SurfaceForce`, for the force of the air on any surface that can be turned or moved.
 - Added `TotalImpulse`.
 - Added `ProgressBar`, which shows how far a Monte Carlo is.
 - Added `Timer`, which prints how long the code inside it took.
