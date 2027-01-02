@@ -13,4 +13,5 @@
 - Added `SurfaceAngles` and `SurfaceForce`, for the force of the air on any surface that can be turned or moved.
 - Added `TotalImpulse`.
 - Added `ProgressBar`, which shows how far a Monte Carlo is.
+- Added `Timer`, which prints how long the code inside it took.
 - FullFlow 6.0.0 or newer is needed.

@@ -9,6 +9,7 @@ from spaceshot.Dynamics import Body, Coriolis, TotalImpulse
 from spaceshot.Environment import Earth, Gravity, Location
 from spaceshot.Layout import Inertia, Layout, LayoutGenerator
 from spaceshot.ProgressBar import ProgressBar
+from spaceshot.Timer import Timer
 
 
 __all__ = [
@@ -25,5 +26,6 @@ __all__ = [
     "StationForce",
     "SurfaceAngles",
     "SurfaceForce",
+    "Timer",
     "TotalImpulse",
 ]
